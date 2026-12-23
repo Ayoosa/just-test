@@ -87,3 +87,8 @@ textarea { height: 100px; padding: 11px; resize: vertical; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .toast-icon { display: grid; width: 18px; height: 18px; place-items: center; background: #28a66b; border-radius: 50%; font-size: 12px; }
 @media (max-width: 360px) { .app-shell { padding-inline: 12px; }.delivery-status { margin-inline: -12px; }.review-card { padding-inline: 15px; }.star { font-size: 29px; } }
+
+/* Use square corners for the main interface; keep small circular indicators and avatar. */
+*:not(.status-dot):not(.avatar):not(.toast-icon) {
+  border-radius: 0 !important;
+}
