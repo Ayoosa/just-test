@@ -12,6 +12,7 @@ const submitButton = document.querySelector('#submitButton');
 const formMessage = document.querySelector('#formMessage');
 const reviewsList = document.querySelector('#reviewsList');
 const reviewCount = document.querySelector('#reviewCount');
+const positiveRate = document.querySelector('#positiveRate');
 const sortReviews = document.querySelector('#sortReviews');
 const toast = document.querySelector('#successToast');
 const ratingText = document.querySelector('#ratingText');
@@ -61,6 +62,8 @@ function formatDate(dateValue) {
 }
 
 function renderReviews(reviews, commentsByReview) {
+  const positiveReviews = reviews.filter((review) => Number(review.star) >= 4).length;
+  positiveRate.textContent = reviews.length ? `${Math.round((positiveReviews / reviews.length) * 100)}%` : '暂无';
   reviewCount.textContent = reviews.length ? `${reviews.length} 条` : '';
   if (!reviews.length) {
     reviewsList.innerHTML = '<div class="empty">还没有评价，来成为第一个评价的人吧。</div>';
@@ -183,3 +186,5 @@ form.addEventListener('submit', async (event) => {
 
 updateStars();
 loadReviews();
+// 定期拉取最新评价，让其他访客提交的星级也能更新好评率。
+window.setInterval(loadReviews, 15000);
