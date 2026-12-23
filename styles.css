@@ -92,3 +92,10 @@ textarea { height: 100px; padding: 11px; resize: vertical; }
 *:not(.status-dot):not(.avatar):not(.toast-icon) {
   border-radius: 0 !important;
 }
+
+/* Keep the main action and review tags softly rounded. */
+.like-button,
+.submit-button,
+.review-tag {
+  border-radius: 4px !important;
+}
