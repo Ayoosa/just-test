@@ -83,7 +83,7 @@ function renderReviews(reviews, commentsByReview) {
       <p class="review-comment">${text}</p>
       ${tags.length ? `<div class="review-tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
       <div class="review-bottom">
-        <p class="source-status ${review.source ? 'yes' : ''}">${review.source ? '🜏 已将源堡作为小费赠与阿蒙' : '❌ 未提供源堡作为小费赠与阿蒙'}</p>
+        <p class="source-status ${review.source ? 'yes' : ''}">${review.source ? '已将元宝作为小费赠与阿蒙' : '未提供元宝作为小费赠与阿蒙'}</p>
         <button class="like-button ${liked ? 'liked' : ''}" data-review-id="${review.id}" type="button" aria-pressed="${liked}">♥ ${Number(review.likes) || 0}</button>
       </div>
       <div class="replies" aria-label="评价评论">
